@@ -29,9 +29,10 @@ THEMES = {  # from the site's tokens; dark is the same palette at night
                  mute="#9AA89F", wire="#6B7E72", acc="#7CC39B"),
 }
 # (name, what it is, angle around the hub in degrees, 0 = right, clockwise)
-NODES = [("Jarvis", "desktop AI assistant", 215), ("Matchob", "Chrome extension", 165),
+NODES = [("Jarvis", "desktop AI assistant", 215), ("Matchob", "Chrome extension", 150),
          ("Help Desk Sim", "backend API", 115), ("LanSentinel", "network scanner", 50),
-         ("AI Usage Rings", "usage widget", 310), ("Now Playing", "Spotify widget", 265)]
+         ("AI Usage Rings", "usage widget", 310), ("Now Playing", "Spotify widget", 265),
+         ("Radio Station", "AI tech talk radio", 180)]
 
 
 def rel(then, now):
