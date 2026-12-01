@@ -160,9 +160,10 @@ def card(theme, d, fonts=None, photo=None):
           f'<text class="s" font-size="33" font-weight="800" letter-spacing="-0.5" fill="{t["ink"]}">'
           '<tspan x="44" y="122">I\'m Noah, and this is</tspan><tspan x="44" y="160">what I\'ve built so far.</tspan></text>',
           f'<text class="s" font-size="17" font-weight="500" fill="{t["ink"]}">'
-          '<tspan x="44" y="206">IT student at Florida State, seeking a 2027</tspan>'
-          '<tspan x="44" y="231">internship in IT support or infrastructure.</tspan></text>',
-          f'<text class="m" x="44" y="280" font-size="12.5" fill="{t["mute"]}">'
+          '<tspan x="44" y="204">IT major, Data Analytics minor at Florida State,</tspan>'
+          '<tspan x="44" y="228">looking for 2027 internships in IT support,</tspan>'
+          '<tspan x="44" y="252">infrastructure, data or AI.</tspan></text>',
+          f'<text class="m" x="44" y="290" font-size="12.5" fill="{t["mute"]}">'
           f'{d["repos"]} public repos · {d["total"]:,} commits · refreshed daily</text>',
           "</svg>"]
     return "\n".join(o) + "\n"

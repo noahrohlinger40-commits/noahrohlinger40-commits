@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/noahrohlinger40-commits/noahrohlinger40-commits/main/card-dark.svg">
-    <img src="https://raw.githubusercontent.com/noahrohlinger40-commits/noahrohlinger40-commits/main/card-light.svg" alt="Noah Rohlinger: IT student at Florida State, seeking a 2027 internship in IT support or infrastructure. Projects: Jarvis, Matchob, Help Desk Sim, LanSentinel, AI Usage Rings, Now Playing.">
+    <img src="https://raw.githubusercontent.com/noahrohlinger40-commits/noahrohlinger40-commits/main/card-light.svg" alt="Noah Rohlinger: IT major, Data Analytics minor at Florida State, looking for 2027 internships in IT support, infrastructure, data or AI. Projects: Jarvis, Matchob, Help Desk Sim, LanSentinel, AI Usage Rings, Now Playing.">
   </picture>
 </p>
 
