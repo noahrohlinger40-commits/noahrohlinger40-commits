@@ -20,7 +20,7 @@
 - **[My-Website](https://github.com/noahrohlinger40-commits/My-Website/releases/tag/update-4) update-4**: Update 4 · 1 month ago
 - **[Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/releases/tag/v1.2.0) v1.2.0**: A wake-word model, a prompt-injection guard, and Jarvis's own engine · 1 month ago
 - **[Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/releases/tag/v1.1.0) v1.1.0**: Lecture notes, calendar, and a local voice · 2 months ago
-- Huge update over Thanksgiving week: greenhouse walk, desk game and new motion across the site · [My-Website](https://github.com/noahrohlinger40-commits/My-Website/commit/faabdcf0a7cde6f942a0ca9a82d4abb018f1b8cf) · today
+- Huge update over Thanksgiving week: greenhouse walk, desk game and new motion across the site · [My-Website](https://github.com/noahrohlinger40-commits/My-Website/commit/faabdcf0a7cde6f942a0ca9a82d4abb018f1b8cf) · yesterday
 - Remove unused tools and features · [Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/commit/0c9d2eb8a79c43a737cf3ff685e3d628aa70cd89) · 1 week ago
 - Fix mic calibration turning the boost too low · [Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/commit/88d3f339500b6bc597c6ab2f90d07b5663e91a36) · 1 week ago
 - Jarvis's own engine first, LM Studio only when it gets stuck · [Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/commit/63a2e900ef67a058b2d214ee55cdbdb1285fd446) · 1 week ago
