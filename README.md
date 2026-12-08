@@ -21,11 +21,11 @@
 - **[My-Website](https://github.com/noahrohlinger40-commits/My-Website/releases/tag/update-4) update-4**: Update 4 · 1 month ago
 - **[Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/releases/tag/v1.2.0) v1.2.0**: A wake-word model, a prompt-injection guard, and Jarvis's own engine · 1 month ago
 - **[Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/releases/tag/v1.1.0) v1.1.0**: Lecture notes, calendar, and a local voice · 2 months ago
-- Add Ian Lukasik's quote to the home page · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/01d648608d71be8083bd6f2922ab743f0062ff12) · yesterday
-- Remove the particle effect from Hunter's photo · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/c0263c008f8fe6c8d4af8bd1477c581ad648ce69) · 6 days ago
-- Build the Wewerka Design portfolio site · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/6da4a1f8f0971e59a4a6587369588914682481bf) · 6 days ago
-- Version 1 of the AI radio station · [ai-radio-station](https://github.com/noahrohlinger40-commits/ai-radio-station/commit/b70fa26158aad47320c1a6e55cf64340f96c31fa) · 1 week ago
-- Huge update over Thanksgiving week: greenhouse walk, desk game and new motion across the site · [My-Website](https://github.com/noahrohlinger40-commits/My-Website/commit/faabdcf0a7cde6f942a0ca9a82d4abb018f1b8cf) · 1 week ago
+- Add the pencil from Hunter's logo as the tab icon, cream on dark tabs · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/53a5a86adecbad0d74096629141b2dc18888f40e) · today
+- Added a README with a screenshot of the colors · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/eeb04fe509b5d347d3aea2b63e71f9cf3d6e3329) · today
+- Cleaned up the colors code and cut 45 lines · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/c0b9534e6f84ccbff807a28020314f9881a30627) · today
+- Cut Rusty's quote to its closing paragraph with the quote mark, and drop the ring's write cache · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/457f9add77da25360216e29c9606c73e5635a1e1) · today
+- Put two click handlers back the way they were formatted · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/262428d94814a50394b3381f0ec8ef21e57af139) · today
 
 _Updated daily by a GitHub Action._
 <!-- activity:end -->
