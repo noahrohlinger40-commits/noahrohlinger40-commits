@@ -21,11 +21,11 @@
 - **[My-Website](https://github.com/noahrohlinger40-commits/My-Website/releases/tag/update-4) update-4**: Update 4 · 1 month ago
 - **[Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/releases/tag/v1.2.0) v1.2.0**: A wake-word model, a prompt-injection guard, and Jarvis's own engine · 1 month ago
 - **[Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/releases/tag/v1.1.0) v1.1.0**: Lecture notes, calendar, and a local voice · 2 months ago
-- Fit phones: shrink the long project title and turn the quotes into swipe cards · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/8ba17a5ed97168adadfb209471ba5975b441729c) · yesterday
-- Add the pencil from Hunter's logo as the tab icon, cream on dark tabs · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/53a5a86adecbad0d74096629141b2dc18888f40e) · 2 days ago
-- Added a README with a screenshot of the colors · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/eeb04fe509b5d347d3aea2b63e71f9cf3d6e3329) · 2 days ago
-- Cleaned up the colors code and cut 45 lines · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/c0b9534e6f84ccbff807a28020314f9881a30627) · 2 days ago
-- Cut Rusty's quote to its closing paragraph with the quote mark, and drop the ring's write cache · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/457f9add77da25360216e29c9606c73e5635a1e1) · 2 days ago
+- Fit phones: shrink the long project title and turn the quotes into swipe cards · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/8ba17a5ed97168adadfb209471ba5975b441729c) · 2 days ago
+- Add the pencil from Hunter's logo as the tab icon, cream on dark tabs · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/53a5a86adecbad0d74096629141b2dc18888f40e) · 3 days ago
+- Added a README with a screenshot of the colors · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/eeb04fe509b5d347d3aea2b63e71f9cf3d6e3329) · 3 days ago
+- Cleaned up the colors code and cut 45 lines · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/c0b9534e6f84ccbff807a28020314f9881a30627) · 3 days ago
+- Cut Rusty's quote to its closing paragraph with the quote mark, and drop the ring's write cache · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/457f9add77da25360216e29c9606c73e5635a1e1) · 3 days ago
 
 _Updated daily by a GitHub Action._
 <!-- activity:end -->
