@@ -2,37 +2,46 @@
 
 Stdlib only. Run from the repo root: python update.py  (or --selftest).
 Any failed fetch exits non-zero before anything is written.
-The card copies the portfolio site's look: Schibsted Grotesk + IBM Plex Mono
-(embedded from fonts/, both OFL), forest and sage colours, and the home page's
-network map. If photo.jpg exists it sits in the middle of the map.
+The card is one still banner in the portfolio site's look: Schibsted Grotesk (embedded
+from fonts/, OFL) and its forest and sage colours, with photo.jpg in a ring on the left
+when it exists and the headline and his line on the right. GitHub shows it about 318 px
+wide on a phone, so every word is sized to stay at least 12 px there.
 """
+
+# Contents (search for the number, like "# 2.", to jump there):
+#   1. Settings
+#   2. Activity from the GitHub API
+#   3. Drawing the banner
+#   4. Selftest and command line
+
 import base64
 import json
-import math
 import os
 import sys
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from xml.sax.saxutils import escape
 
+
+# 1. Settings
+
+
 USER = "noahrohlinger40-commits"
 PROFILE = USER  # the profile repo shares the user name
 START, END = "<!-- activity:start -->", "<!-- activity:end -->"
-SANS, MONO = "'Schibsted Grotesk', 'Segoe UI', Arial, sans-serif", "'IBM Plex Mono', Consolas, monospace"
-FONTS = [("Schibsted Grotesk", 800, "grotesk-800"), ("Schibsted Grotesk", 500, "grotesk-500"),
-         ("IBM Plex Mono", 400, "plexmono-400"), ("IBM Plex Mono", 500, "plexmono-500")]
+SANS = "'Schibsted Grotesk', 'Segoe UI', Arial, sans-serif"
+FONTS = [("Schibsted Grotesk", 800, "grotesk-800"), ("Schibsted Grotesk", 500, "grotesk-500")]
 
-THEMES = {  # from the site's tokens; dark is the same palette at night
-    "light": dict(bg="#F5F6F1", dot="#D3DACE", border="#D3DACE", ink="#13201A",
-                  mute="#4D5A52", wire="#6F7F73", acc="#1E6B47"),
-    "dark": dict(bg="#0F1A14", dot="#22342A", border="#2A3B31", ink="#E9EDE2",
-                 mute="#9AA89F", wire="#6B7E72", acc="#7CC39B"),
+THEMES = {  # the site's tokens (site.css)
+    "light": dict(bg="#F5F6F1", line="#D3DACE", ink="#13201A", acc="#1E6B47"),
+    "dark": dict(bg="#0C1511", line="#243229", ink="#E6ECE4", acc="#8CC9A6"),
 }
-# (name, what it is, angle around the hub in degrees, 0 = right, clockwise)
-NODES = [("Jarvis", "desktop AI assistant", 215), ("Matchob", "Chrome extension", 150),
-         ("Help Desk Sim", "backend API", 115), ("LanSentinel", "network scanner", 50),
-         ("AI Usage Rings", "usage widget", 310), ("Now Playing", "Spotify widget", 265),
-         ("Radio Station", "AI tech talk radio", 180)]
+HEADLINE = ("I'm Noah, and", "this is what I've", "built so far.")
+BIO = ("IT major, Data Analytics", "minor at Florida State,", "looking for 2027",
+       "internships in IT support,", "infrastructure, data or AI.")
+
+
+# 2. Activity from the GitHub API
 
 
 def rel(then, now):
@@ -61,13 +70,15 @@ def get(path):
     h = {"Accept": "application/vnd.github+json", "User-Agent": USER}
     if os.environ.get("GITHUB_TOKEN"):
         h["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+
     url = "https://api.github.com" + path
     with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r:
         return json.load(r)
 
 
 def ts(s):
-    return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)  # same clock as now
+    # same clock as now
+    return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
 
 
 def title(name, tag):
@@ -79,95 +90,120 @@ def title(name, tag):
 
 
 def fetch():
-    repos = [r["name"] for r in get(f"/users/{USER}/repos?per_page=100&type=owner")
-             if not r["fork"] and r["name"] != PROFILE]
+    repos = [
+        r["name"]
+        for r in get(f"/users/{USER}/repos?per_page=100&type=owner")
+        if not r["fork"] and r["name"] != PROFILE
+    ]
+
     releases = []
     for n in repos:
         for r in get(f"/repos/{USER}/{n}/releases?per_page=3"):
             if not r["draft"] and r.get("published_at"):
-                releases.append(dict(repo=n, tag=r["tag_name"], name=title(r["name"], r["tag_name"]),
-                                     url=r["html_url"], when=ts(r["published_at"])))
+                releases.append(dict(
+                    repo=n,
+                    tag=r["tag_name"],
+                    name=title(r["name"], r["tag_name"]),
+                    url=r["html_url"],
+                    when=ts(r["published_at"]),
+                ))
     releases.sort(key=lambda r: r["when"], reverse=True)
+
     # Commit search covers every public repo he commits to (Matchob included), newest first.
     found = get(f"/search/commits?q=author:{USER}&sort=author-date&order=desc&per_page=30")
     commits = []
     for c in found["items"]:
         msg = c["commit"]["message"].split("\n")[0].strip().replace("—", "-")
         if not msg.startswith("Merge") and c["repository"]["name"] != PROFILE:
-            commits.append(dict(msg=msg, repo=c["repository"]["name"], url=c["html_url"],
-                                when=ts(c["commit"]["author"]["date"])))
-    return dict(repos=len(repos), releases=releases, commits=commits[:5], total=found["total_count"])
+            commits.append(dict(
+                msg=msg,
+                repo=c["repository"]["name"],
+                url=c["html_url"],
+                when=ts(c["commit"]["author"]["date"]),
+            ))
+
+    return dict(releases=releases, commits=commits[:5])
 
 
 def activity(d, now):
-    out = [f"- **[{r['repo']}]({r['url']}) {r['tag']}**{': ' + r['name'] if r['name'] else ''} · {rel(r['when'], now)}"
-           for r in d["releases"][:3]]
-    out += [f"- {c['msg']} · [{c['repo']}]({c['url']}) · {rel(c['when'], now)}" for c in d["commits"]]
+    items = [
+        (r["when"], f"- **[{r['repo']}]({r['url']}) {r['tag']}**"
+                    f"{': ' + r['name'] if r['name'] else ''} · {rel(r['when'], now)}")
+        for r in d["releases"]
+    ]
+    items += [
+        (c["when"], f"- {c['msg']} · [{c['repo']}]({c['url']}) · {rel(c['when'], now)}")
+        for c in d["commits"]
+    ]
+
+    # Only the 3 newest, so a first visit stays short.
+    items.sort(key=lambda item: item[0], reverse=True)
+    out = [line for _, line in items[:3]]
+
     return "\n".join(out + ["", "_Updated daily by a GitHub Action._"])
 
 
+# 3. Drawing the banner
+
+
 def fontface(fonts):
-    return "".join(f"@font-face{{font-family:'{fam}';font-weight:{w};"
-                   f"src:url(data:font/woff2;base64,{base64.b64encode(fonts[f]).decode()}) format('woff2')}}"
-                   for fam, w, f in FONTS if f in fonts)
+    return "".join(
+        f"@font-face{{font-family:'{fam}';font-weight:{w};"
+        f"src:url(data:font/woff2;base64,{base64.b64encode(fonts[f]).decode()}) "
+        f"format('woff2')}}"
+        for fam, w, f in FONTS
+        if f in fonts
+    )
 
 
-def card(theme, d, fonts=None, photo=None):
+def banner(theme, fonts=None, photo=None):
+    """His photo in a ring on the left, the headline and his line on the right."""
     t = THEMES[theme]
-    W, H, HX, HY = 1000, 340, 755, 178  # card size and the hub's centre
-    hub = 74 if photo else 7            # wires start at the photo's edge, or at the dot
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
-         "<title>Noah Rohlinger: IT student at Florida State</title>",
-         f"<style>{fontface(fonts or {})}"
-         f".s{{font-family:{SANS}}}.m{{font-family:{MONO}}}"
-         # Each project's link lights up in turn, like the site's network map.
-         f"@keyframes lit{{0%,14%{{stroke:{t['acc']};stroke-width:2}}22%,100%{{stroke:{t['wire']};stroke-width:1}}}}"
-         f"@keyframes dot{{0%,14%{{fill:{t['acc']}}}22%,100%{{fill:{t['ink']}}}}}"
-         f".w{{animation:lit {len(NODES) * 2.5}s infinite}}.n{{animation:dot {len(NODES) * 2.5}s infinite}}"
-         "@media (prefers-reduced-motion:reduce){.w,.n{animation:none}}</style>",
-         f'<defs><pattern id="g" width="18" height="18" patternUnits="userSpaceOnUse">'
-         f'<circle cx="9" cy="9" r="1" fill="{t["dot"]}"/></pattern>'
-         '<radialGradient id="f"><stop offset="0.55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'
-         f'<mask id="fade"><circle cx="{HX}" cy="{HY}" r="96" fill="url(#f)"/></mask></defs>',
-         f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="12" fill="{t["bg"]}" stroke="{t["border"]}"/>',
-         f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="12" fill="url(#g)"/>']
-    for r in (118, 158):
-        o.append(f'<circle cx="{HX}" cy="{HY}" r="{r}" fill="none" stroke="{t["wire"]}" '
-                 f'stroke-width="1" stroke-dasharray="1 6" opacity=".7"/>')
-    for i, (name, what, deg) in enumerate(NODES):
-        a = math.radians(deg)
-        c, s = math.cos(a), math.sin(a)
-        x, y = HX + 165 * c, HY + 128 * s
-        delay = f'style="animation-delay:{i * 2.5}s"'
-        o.append(f'<line class="w" {delay} x1="{HX + hub * c:.1f}" y1="{HY + hub * s:.1f}" '
-                 f'x2="{x:.1f}" y2="{y:.1f}" stroke="{t["wire"]}" stroke-width="1"/>')
-        o.append(f'<circle class="n" {delay} cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{t["ink"]}"/>')
-        side, lx = ("end", x - 14) if c < 0 else ("start", x + 14)
-        o.append(f'<text class="s" x="{lx:.1f}" y="{y + 1:.1f}" text-anchor="{side}" font-size="16" '
-                 f'font-weight="800" fill="{t["ink"]}">{escape(name)}</text>')
-        o.append(f'<text class="m" x="{lx:.1f}" y="{y + 18:.1f}" text-anchor="{side}" font-size="11.5" '
-                 f'fill="{t["mute"]}">{escape(what)}</text>')
+    # banner size, the photo's centre and radius, where the words start, the first baseline
+    W, H, PX, PY, R, TX, TY = 660, 388, 150, 194, 110, 294, 72
+
+    o = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
+        f'viewBox="0 0 {W} {H}">',
+        "<title>Noah Rohlinger: IT student at Florida State</title>",
+        f"<style>{fontface(fonts or {})}.s{{font-family:{SANS}}}</style>",
+        f'<defs><clipPath id="ph"><circle cx="{PX}" cy="{PY}" r="{R}"/></clipPath></defs>',
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="{t["bg"]}" '
+        f'stroke="{t["line"]}"/>',
+        # the ring; its accent fill shows only when there is no photo.jpg
+        f'<circle cx="{PX}" cy="{PY}" r="{R + .75}" fill="{t["acc"]}" stroke="{t["line"]}" '
+        'stroke-width="1.5"/>',
+    ]
+
     if photo:
-        o.append(f'<image href="data:image/jpeg;base64,{base64.b64encode(photo).decode()}" x="{HX - 96}" '
-                 f'y="{HY - 96}" width="192" height="192" mask="url(#fade)"/>')
-    else:
-        o.append(f'<circle cx="{HX}" cy="{HY}" r="{hub}" fill="{t["acc"]}"/>')
-    # Under the photo like the site; without it, in the free gap right of the dot (no wire crosses it).
-    lx, ly, anchor = (HX, HY + 112, "middle") if photo else (HX + 16, HY + 4, "start")
-    o.append(f'<text class="m" x="{lx}" y="{ly}" text-anchor="{anchor}" font-size="12" '
-             f'fill="{t["mute"]}">noah_rohlinger</text>')
-    o += [f'<text class="m" x="44" y="76" font-size="12.5" font-weight="500" letter-spacing="1.2" '
-          f'fill="{t["acc"]}">NOAH_ROHLINGER / GITHUB</text>',
-          f'<text class="s" font-size="33" font-weight="800" letter-spacing="-0.5" fill="{t["ink"]}">'
-          '<tspan x="44" y="122">I\'m Noah, and this is</tspan><tspan x="44" y="160">what I\'ve built so far.</tspan></text>',
-          f'<text class="s" font-size="17" font-weight="500" fill="{t["ink"]}">'
-          '<tspan x="44" y="204">IT major, Data Analytics minor at Florida State,</tspan>'
-          '<tspan x="44" y="228">looking for 2027 internships in IT support,</tspan>'
-          '<tspan x="44" y="252">infrastructure, data or AI.</tspan></text>',
-          f'<text class="m" x="44" y="290" font-size="12.5" fill="{t["mute"]}">'
-          f'{d["repos"]} public repos · {d["total"]:,} commits · refreshed daily</text>',
-          "</svg>"]
+        o.append(
+            f'<image href="data:image/jpeg;base64,{base64.b64encode(photo).decode()}" '
+            f'x="{PX - R}" y="{PY - R}" width="{2 * R}" height="{2 * R}" clip-path="url(#ph)"/>'
+        )
+
+    o.append(
+        f'<text class="s" font-size="44" font-weight="800" letter-spacing="-0.7" '
+        f'fill="{t["ink"]}">'
+        + "".join(
+            f'<tspan x="{TX}" y="{TY + 48 * i}">{escape(s)}</tspan>'
+            for i, s in enumerate(HEADLINE)
+        )
+        + "</text>"
+    )
+    o.append(
+        f'<text class="s" font-size="25" font-weight="500" fill="{t["ink"]}">'
+        + "".join(
+            f'<tspan x="{TX}" y="{TY + 142 + 32 * i}">{escape(s)}</tspan>'
+            for i, s in enumerate(BIO)
+        )
+        + "</text>"
+    )
+
+    o.append("</svg>")
     return "\n".join(o) + "\n"
+
+
+# 4. Selftest and command line
 
 
 def selftest():
@@ -176,35 +212,60 @@ def selftest():
                        (15, "2 weeks ago"), (30, "1 month ago"), (95, "3 months ago")]:
         got = rel(now - timedelta(days=days), now)
         assert got == want, (days, got)
-    assert rel(ts("2026-10-28T22:30:00-04:00"), now) == "today"  # an evening commit in Florida is the 29th in UTC
+
+    # an evening commit in Florida is the 29th in UTC
+    assert rel(ts("2026-10-28T22:30:00-04:00"), now) == "today"
+
     src = f"a\n{START}\nold\n{END}\nb\n"
     assert replace_between(src, "new") == f"a\n{START}\nnew\n{END}\nb\n"
     assert replace_between(replace_between(src, "x"), "YYY").count("YYY") == 1
+
     assert title("v1.2.0 — A guard", "v1.2.0") == "A guard" and title("v1.0", "v1.0") == ""
     assert title("Notes from 2014", "v2") == "Notes from 2014"
+
+    # only the 3 newest items, releases and commits mixed by date
+    days = [now - timedelta(days=n) for n in range(7)]
+    d = dict(
+        releases=[dict(repo="R", tag=f"v{n}", name="", url="u", when=days[n]) for n in (1, 5)],
+        commits=[dict(msg=f"c{n}", repo="C", url="u", when=days[n]) for n in (0, 2, 3, 4, 6)],
+    )
+    items = [x for x in activity(d, now).splitlines() if x.startswith("- ")]
+    assert len(items) == 3, len(items)
+    assert items[0].startswith("- c0") and "v1" in items[1] and items[2].startswith("- c2")
+
     try:
         replace_between("no markers", "x")
         raise AssertionError("missing markers must raise")
     except ValueError:
         pass
-    for photo in (None, b"jpg"):
-        s = card("dark", dict(repos=5, total=1234), photo=photo)
-        assert s.startswith("<svg") and "5 public repos · 1,234 commits" in s
-        assert s.count('class="w"') == len(NODES) and ("<image" in s) == bool(photo)
+
+    for theme in THEMES:
+        for photo in (None, b"jpg"):
+            s = banner(theme, photo=photo)
+            assert s.startswith("<svg") and s.endswith("</svg>\n")
+            assert all(f">{escape(line)}</tspan>" in s for line in HEADLINE + BIO)
+            assert ("<image" in s) == bool(photo)
+            # a still banner: no map, no wires, no animation
+            assert "<line" not in s and "<path" not in s and "animation" not in s
+
     print("selftest ok")
 
 
 def main():
     if "--selftest" in sys.argv:
         return selftest()
+
     now = datetime.now(timezone.utc)
     d = fetch()  # raises on any failure, before anything is written
+
     fonts = {f: open(f"fonts/{f}.woff2", "rb").read() for _, _, f in FONTS}
     photo = open("photo.jpg", "rb").read() if os.path.exists("photo.jpg") else None
     readme = replace_between(open("README.md", encoding="utf-8").read(), activity(d, now))
-    for name in THEMES:
-        with open(f"card-{name}.svg", "w", encoding="utf-8", newline="\n") as f:
-            f.write(card(name, d, fonts, photo))
+
+    for theme in THEMES:
+        with open(f"card-{theme}.svg", "w", encoding="utf-8", newline="\n") as f:
+            f.write(banner(theme, fonts, photo))
+
     with open("README.md", "w", encoding="utf-8", newline="\n") as f:
         f.write(readme)
 
