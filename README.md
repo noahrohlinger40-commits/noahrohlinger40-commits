@@ -21,11 +21,11 @@
 - **[My-Website](https://github.com/noahrohlinger40-commits/My-Website/releases/tag/update-4) update-4**: Update 4 · 1 month ago
 - **[Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/releases/tag/v1.2.0) v1.2.0**: A wake-word model, a prompt-injection guard, and Jarvis's own engine · 1 month ago
 - **[Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/releases/tag/v1.1.0) v1.1.0**: Lecture notes, calendar, and a local voice · 2 months ago
-- Dropped the sidebar row struct, the copied terminal size and a one-use helper · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/9fbaf7f9aa99772501311ac69f1cf71130099261) · 2 days ago
-- Added hooks for chat status, toasts, paste and scrolling · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/4a4e25585ba44022512ce98fd0eee055efb21eb1) · 2 days ago
-- Fit phones: shrink the long project title and turn the quotes into swipe cards · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/8ba17a5ed97168adadfb209471ba5975b441729c) · 4 days ago
-- Turned the two tools into a small table and dropped a helper struct · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/a3636e607e918cb79dd3bd9d27c7d2b4425eac39) · 5 days ago
-- Add the pencil from Hunter's logo as the tab icon, cream on dark tabs · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/53a5a86adecbad0d74096629141b2dc18888f40e) · 5 days ago
+- Dropped the sidebar row struct, the copied terminal size and a one-use helper · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/9fbaf7f9aa99772501311ac69f1cf71130099261) · 3 days ago
+- Added hooks for chat status, toasts, paste and scrolling · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/4a4e25585ba44022512ce98fd0eee055efb21eb1) · 3 days ago
+- Fit phones: shrink the long project title and turn the quotes into swipe cards · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/8ba17a5ed97168adadfb209471ba5975b441729c) · 5 days ago
+- Turned the two tools into a small table and dropped a helper struct · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/a3636e607e918cb79dd3bd9d27c7d2b4425eac39) · 6 days ago
+- Add the pencil from Hunter's logo as the tab icon, cream on dark tabs · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/53a5a86adecbad0d74096629141b2dc18888f40e) · 6 days ago
 
 _Updated daily by a GitHub Action._
 <!-- activity:end -->
