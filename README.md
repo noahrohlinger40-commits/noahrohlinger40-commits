@@ -21,11 +21,11 @@
 - **[My-Website](https://github.com/noahrohlinger40-commits/My-Website/releases/tag/update-4) update-4**: Update 4 · 1 month ago
 - **[Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/releases/tag/v1.2.0) v1.2.0**: A wake-word model, a prompt-injection guard, and Jarvis's own engine · 1 month ago
 - **[Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/releases/tag/v1.1.0) v1.1.0**: Lecture notes, calendar, and a local voice · 2 months ago
-- Dropped the sidebar row struct, the copied terminal size and a one-use helper · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/9fbaf7f9aa99772501311ac69f1cf71130099261) · 1 week ago
-- Added hooks for chat status, toasts, paste and scrolling · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/4a4e25585ba44022512ce98fd0eee055efb21eb1) · 1 week ago
-- Fit phones: shrink the long project title and turn the quotes into swipe cards · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/8ba17a5ed97168adadfb209471ba5975b441729c) · 1 week ago
-- Turned the two tools into a small table and dropped a helper struct · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/a3636e607e918cb79dd3bd9d27c7d2b4425eac39) · 1 week ago
-- Add the pencil from Hunter's logo as the tab icon, cream on dark tabs · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/53a5a86adecbad0d74096629141b2dc18888f40e) · 1 week ago
+- Add the My Impact page for Hunter's Catchafire work, with a flip board strip on the home page · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/457ff2b24f3831e7268c5656045e7a029a80ad81) · today
+- Kept the find bar's count and arrows and shrank only the query in a narrow pane · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/76b3edc47a3d2c2c1b471a0be32b74ed5cf79a66) · today
+- Fixed narrow panes so the close warning wraps, the find bar fits, and the tab strip scrolls to the shown tab · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/ecbe2bda97fea83c32ddbd0e5c7f7b3b77c89d94) · today
+- Made an unknown first word an error with exit code 2 instead of a new window · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/304182d78fe9ff3e4bddc7b525675ef3b52c34eb) · today
+- Let restored browser panes and new windows open only http, https and about:blank · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/2306062028d9c3a5be032c995692c6c159622e50) · today
 
 _Updated daily by a GitHub Action._
 <!-- activity:end -->
