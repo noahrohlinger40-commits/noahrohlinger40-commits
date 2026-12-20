@@ -21,11 +21,11 @@
 - **[My-Website](https://github.com/noahrohlinger40-commits/My-Website/releases/tag/update-4) update-4**: Update 4 · 1 month ago
 - **[Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/releases/tag/v1.2.0) v1.2.0**: A wake-word model, a prompt-injection guard, and Jarvis's own engine · 1 month ago
 - **[Jarvis](https://github.com/noahrohlinger40-commits/Jarvis/releases/tag/v1.1.0) v1.1.0**: Lecture notes, calendar, and a local voice · 2 months ago
-- Add the My Impact page for Hunter's Catchafire work, with a flip board strip on the home page · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/457ff2b24f3831e7268c5656045e7a029a80ad81) · today
-- Kept the find bar's count and arrows and shrank only the query in a narrow pane · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/76b3edc47a3d2c2c1b471a0be32b74ed5cf79a66) · today
-- Fixed narrow panes so the close warning wraps, the find bar fits, and the tab strip scrolls to the shown tab · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/ecbe2bda97fea83c32ddbd0e5c7f7b3b77c89d94) · today
-- Made an unknown first word an error with exit code 2 instead of a new window · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/304182d78fe9ff3e4bddc7b525675ef3b52c34eb) · today
-- Let restored browser panes and new windows open only http, https and about:blank · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/2306062028d9c3a5be032c995692c6c159622e50) · today
+- Add the My Impact page for Hunter's Catchafire work, with a flip board strip on the home page · [wewerka-design.github.io](https://github.com/wewerka-design/wewerka-design.github.io/commit/457ff2b24f3831e7268c5656045e7a029a80ad81) · yesterday
+- Kept the find bar's count and arrows and shrank only the query in a narrow pane · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/76b3edc47a3d2c2c1b471a0be32b74ed5cf79a66) · yesterday
+- Fixed narrow panes so the close warning wraps, the find bar fits, and the tab strip scrolls to the shown tab · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/ecbe2bda97fea83c32ddbd0e5c7f7b3b77c89d94) · yesterday
+- Made an unknown first word an error with exit code 2 instead of a new window · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/304182d78fe9ff3e4bddc7b525675ef3b52c34eb) · yesterday
+- Let restored browser panes and new windows open only http, https and about:blank · [AIConsole](https://github.com/noahrohlinger40-commits/AIConsole/commit/2306062028d9c3a5be032c995692c6c159622e50) · yesterday
 
 _Updated daily by a GitHub Action._
 <!-- activity:end -->
